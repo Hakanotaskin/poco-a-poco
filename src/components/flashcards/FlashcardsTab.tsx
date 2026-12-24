@@ -92,11 +92,11 @@ export function FlashcardsTab() {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {[
-            { id: 'due' as CardFilter, label: 'Bugün', accent: false },
+            { id: 'due' as CardFilter, label: 'Due', accent: false },
             ...(weakWords.length > 0
-              ? [{ id: 'weak' as CardFilter, label: `Kurtar (${weakWords.length})`, accent: true }]
+              ? [{ id: 'weak' as CardFilter, label: `Rescue (${weakWords.length})`, accent: true }]
               : []),
-            { id: 'all' as CardFilter, label: `Tümü (${activeWords.length})`, accent: false },
+            { id: 'all' as CardFilter, label: `All (${activeWords.length})`, accent: false },
             ...state.enabledUnits.map((u) => ({
               id: u as CardFilter,
               label: `U${u}`,
@@ -133,11 +133,11 @@ export function FlashcardsTab() {
           type="button"
           onClick={() => setShadowing(true)}
           disabled={deck.length === 0}
-          title="Eller Serbest Dinle & Tekrarla Modu"
+          title="Hands-free Listen & Repeat Mode"
           className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold bg-[#CE82FF]/15 text-[#CE82FF] border border-[#CE82FF]/35 hover:bg-[#CE82FF]/25 transition-colors cursor-pointer disabled:opacity-40"
         >
           <Headphones size={14} />
-          <span>Dinle</span>
+          <span>Listen</span>
         </button>
       </div>
 
@@ -155,21 +155,21 @@ export function FlashcardsTab() {
           {/* Rating Controls */}
           {!flipped ? (
             <TactileButton variant="blue" size="lg" fullWidth onClick={handleFlip}>
-              Kartı Çevir
+              Flip Card
             </TactileButton>
           ) : (
             <div className="grid grid-cols-4 gap-2 animate-pop">
               <TactileButton variant="red" size="sm" onClick={() => handleRate(1)}>
-                Tekrar
+                Again
               </TactileButton>
               <TactileButton variant="amber" size="sm" onClick={() => handleRate(3)}>
-                Zor
+                Hard
               </TactileButton>
               <TactileButton variant="green" size="sm" onClick={() => handleRate(4)}>
-                İyi
+                Good
               </TactileButton>
               <TactileButton variant="blue" size="sm" onClick={() => handleRate(5)}>
-                Kolay
+                Easy
               </TactileButton>
             </div>
           )}
@@ -177,19 +177,19 @@ export function FlashcardsTab() {
           {sessionDoneCount > 0 && (
             <div className="flex items-center justify-center gap-1.5 text-[12px] font-semibold text-[#58CC02]">
               <CheckCircle2 size={14} />
-              <span>Bu oturumda {sessionDoneCount} kart tekrar edildi</span>
+              <span>{sessionDoneCount} cards reviewed this session</span>
             </div>
           )}
         </div>
       ) : (
         <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-7 text-center space-y-3">
-          <p className="text-base font-bold">Bu filtrede kelime yok 🎉</p>
+          <p className="text-base font-bold">No words in this filter 🎉</p>
           <p className="text-[13px] font-medium text-[var(--text-secondary)]">
-            Başka bir filtre seçebilir veya Pratik sekmesine geçebilirsin.
+            Great job! Pick another filter or switch to Practice.
           </p>
           <TactileButton variant="blue" onClick={() => setFilter('all')}>
             <RotateCcw size={15} />
-            Tüm Kelimeleri Göster
+            Show All Words
           </TactileButton>
         </div>
       )}

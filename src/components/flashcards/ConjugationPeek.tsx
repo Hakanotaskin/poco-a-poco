@@ -28,7 +28,7 @@ export function ConjugationPeek({ conjugation }: ConjugationPeekProps) {
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-extrabold text-[#CE82FF] cursor-pointer"
       >
-        <span>Fiil Çekimleri (Şimdiki Zaman)</span>
+        <span>Present Tense Conjugation</span>
         {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
       </button>
 

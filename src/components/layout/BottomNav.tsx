@@ -10,9 +10,9 @@ interface BottomNavProps {
 
 export function BottomNav({ activeTab, onChange, weakCount }: BottomNavProps) {
   const items: Array<{ id: AppTab; label: string; icon: typeof Layers; badge?: number }> = [
-    { id: 'cards', label: 'Kartlar', icon: Layers },
-    { id: 'practice', label: 'Pratik', icon: Sparkles, badge: weakCount > 0 ? weakCount : undefined },
-    { id: 'units', label: 'Üniteler', icon: BookOpen },
+    { id: 'cards', label: 'Cards', icon: Layers },
+    { id: 'practice', label: 'Practice', icon: Sparkles, badge: weakCount > 0 ? weakCount : undefined },
+    { id: 'units', label: 'Units', icon: BookOpen },
   ];
 
   return (

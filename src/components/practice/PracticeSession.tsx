@@ -79,7 +79,7 @@ export function PracticeSession({
     if (!current || current.type !== 'speak' || feedback) return;
     setFeedback({
       status: 'skipped',
-      message: 'Konuşma sorusu geçildi',
+      message: 'Speaking exercise skipped',
       subMessage: current.targetText,
     });
   };
@@ -96,7 +96,7 @@ export function PracticeSession({
       const isRight = selectedChoice === current.correctAnswer;
       finalizeAnswer(
         isRight,
-        isRight ? '¡Correcto! Harika!' : `Doğrusu: ${current.correctAnswer}`,
+        isRight ? '¡Correcto! Nice job!' : `Correct answer: ${current.correctAnswer}`,
         `${current.word.exampleEs} — ${current.word.exampleEn}`
       );
     } else if (current.type === 'type_answer') {
@@ -106,14 +106,14 @@ export function PracticeSession({
         finalizeAnswer(
           true,
           res.accentWarning
-            ? `Doğru! Aksana dikkat: ${current.correctAnswer}`
-            : '¡Perfecto! Tam isabet!',
+            ? `Correct! Watch the accent: ${current.correctAnswer}`
+            : '¡Perfecto! Spot on!',
           `${current.word.exampleEs}`
         );
       } else {
         finalizeAnswer(
           false,
-          `Doğrusu: ${current.correctAnswer}`,
+          `Correct answer: ${current.correctAnswer}`,
           `${current.word.exampleEs} — ${current.word.exampleEn}`
         );
       }
@@ -127,9 +127,9 @@ export function PracticeSession({
     finalizeAnswer(
       res.correct,
       res.correct
-        ? `Harika telaffuz! (%${Math.round(res.similarity * 100)})`
-        : `Tekrar dene: ${current.targetText}`,
-      `Algılanan: “${transcript}”`
+        ? `Great pronunciation! (${Math.round(res.similarity * 100)}%)`
+        : `Try again: ${current.targetText}`,
+      `Heard: “${transcript}”`
     );
   };
 
@@ -153,20 +153,20 @@ export function PracticeSession({
           <Trophy size={36} />
         </div>
         <div className="space-y-1">
-          <h2 className="text-2xl font-black text-[#58CC02]">¡Muy bien! Seans Tamamlandı</h2>
-          <p className="text-sm font-bold text-[var(--text-secondary)]">
-            Bugünkü kelime ve telaffuz tekrarını harika bitirdin.
+          <h2 className="text-2xl font-extrabold text-[#58CC02]">¡Muy bien! Session Complete</h2>
+          <p className="text-sm font-medium text-[var(--text-secondary)]">
+            Great work on today’s vocabulary and pronunciation review.
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-[var(--bg-elevated)] p-3.5">
-            <div className="text-xs font-extrabold text-[var(--text-secondary)]">Doğruluk</div>
-            <div className="text-2xl font-black text-[#58CC02]">%{accuracy}</div>
+            <div className="text-xs font-bold text-[var(--text-secondary)]">Accuracy</div>
+            <div className="text-2xl font-extrabold text-[#58CC02]">{accuracy}%</div>
           </div>
           <div className="rounded-2xl bg-[var(--bg-elevated)] p-3.5">
-            <div className="text-xs font-extrabold text-[var(--text-secondary)]">Soru</div>
-            <div className="text-2xl font-black text-[#1CB0F6]">
+            <div className="text-xs font-bold text-[var(--text-secondary)]">Score</div>
+            <div className="text-2xl font-extrabold text-[#1CB0F6]">
               {correctCount}/{totalAnswered}
             </div>
           </div>
@@ -174,15 +174,15 @@ export function PracticeSession({
 
         <div className="space-y-2.5 pt-2">
           <TactileButton variant="green" size="lg" fullWidth onClick={onRestart}>
-            Yeni Seans Başlat
+            Start New Session
           </TactileButton>
           {onGoToCards && (
             <TactileButton variant="blue" fullWidth onClick={onGoToCards}>
-              Kartlara Geç
+              Go to Flashcards
             </TactileButton>
           )}
           <TactileButton variant="surface" fullWidth onClick={onExit}>
-            Pratik Menüsüne Dön
+            Back to Practice Menu
           </TactileButton>
         </div>
       </div>
@@ -208,7 +208,7 @@ export function PracticeSession({
         <button
           type="button"
           onClick={onExit}
-          aria-label="Seansı kapat"
+          aria-label="Close session"
           className="p-2 rounded-xl hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
         >
           <X size={22} />
@@ -257,7 +257,7 @@ export function PracticeSession({
             onComplete={(hadMistake) =>
               finalizeAnswer(
                 !hadMistake,
-                hadMistake ? 'Tamamlandı! Biraz daha pratikle oturacak.' : '¡Excelente! Hepsi doğru!',
+                hadMistake ? 'Completed! A little more practice will lock it in.' : '¡Excelente! All matched!',
                 `${current.word.exampleEs}`
               )
             }
@@ -293,7 +293,7 @@ export function PracticeSession({
             disabled={!canCheck}
             onClick={handleCheck}
           >
-            KONTROL ET
+            Check Answer
           </TactileButton>
         </div>
       )}
@@ -355,7 +355,7 @@ export function PracticeSession({
               fullWidth
               onClick={handleNext}
             >
-              DEVAM ET
+              Continue
             </TactileButton>
           </div>
         </div>

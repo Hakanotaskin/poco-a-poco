@@ -92,14 +92,14 @@ export function Flashcard3D({
       {flipped && dragX > 35 && (
         <div className="pointer-events-none absolute -top-8 inset-x-0 z-10 text-center">
           <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02] text-[#131F24] text-[11px] font-bold shadow-md">
-            Biliyorum →
+            Got it →
           </span>
         </div>
       )}
       {flipped && dragX < -35 && (
         <div className="pointer-events-none absolute -top-8 inset-x-0 z-10 text-center">
           <span className="inline-block px-3 py-1 rounded-full bg-[#FF4B4B] text-white text-[11px] font-bold shadow-md">
-            ← Tekrar Et
+            ← Again
           </span>
         </div>
       )}
@@ -121,7 +121,7 @@ export function Flashcard3D({
           <div className="w-full flex items-center justify-between gap-2">
             <GenderBadge gender={word.gender} pos={word.pos} wordEs={word.es} />
             <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-              {word.unit === 'custom' ? 'Özel' : `Unit ${word.unit}`}
+              {word.unit === 'custom' ? 'Custom' : `Unit ${word.unit}`}
             </span>
           </div>
 
@@ -141,7 +141,7 @@ export function Flashcard3D({
 
           <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-secondary)]">
             <RotateCw size={13} />
-            <span>Anlamı görmek için dokun</span>
+            <span>Tap to reveal meaning</span>
           </div>
         </div>
 
@@ -184,7 +184,7 @@ export function Flashcard3D({
           </div>
 
           <p className="text-[11px] font-medium text-center text-[var(--text-secondary)] mt-3">
-            Sola kaydır: Tekrar · Sağa kaydır: İyi
+            Swipe left: Again · Swipe right: Good
           </p>
         </div>
       </div>

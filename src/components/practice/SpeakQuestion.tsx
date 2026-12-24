@@ -52,11 +52,11 @@ export function SpeakQuestion({
       onError: (reason) => {
         setListening(false);
         if (reason === 'not-allowed') {
-          setErrorMsg('Mikrofon izni verilmedi. Aşağıdan geçebilirsin.');
+          setErrorMsg('Microphone permission denied. You can skip below.');
         } else if (reason === 'unsupported') {
-          setErrorMsg('Bu tarayıcı ses tanımayı desteklemiyor.');
+          setErrorMsg('Speech recognition is not supported in this browser.');
         } else {
-          setErrorMsg('Ses algılanamadı, tekrar deneyebilirsin.');
+          setErrorMsg('Could not hear clearly. Try again.');
         }
       },
       onEnd: () => setListening(false),
@@ -66,7 +66,7 @@ export function SpeakQuestion({
   return (
     <div className="space-y-5">
       <div className="text-xs font-extrabold uppercase tracking-wider text-[#1CB0F6]">
-        Sesli olarak söyle (Telaffuz)
+        Speak this aloud (Pronunciation)
       </div>
 
       <div className="rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] p-6 text-center space-y-3">
@@ -92,12 +92,12 @@ export function SpeakQuestion({
           } disabled:opacity-45`}
         >
           {listening ? <MicOff size={22} /> : <Mic size={22} />}
-          <span>{listening ? 'Dinleniyor... Konuş!' : 'Mikrofona Dokun ve Söyle'}</span>
+          <span>{listening ? 'Listening... Speak now!' : 'Tap to Speak'}</span>
         </button>
 
         {transcript && (
           <div className="text-sm font-bold text-[var(--text-secondary)]">
-            Algılanan: <span className="text-[var(--text-primary)]">“{transcript}”</span>
+            Heard: <span className="text-[var(--text-primary)]">“{transcript}”</span>
           </div>
         )}
 
@@ -109,7 +109,7 @@ export function SpeakQuestion({
             onClick={onSkip}
             className="text-xs font-extrabold text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 py-1 cursor-pointer"
           >
-            Şu an konuşamıyorum (Geç)
+            Can't speak now (Skip)
           </button>
         )}
       </div>

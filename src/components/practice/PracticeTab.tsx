@@ -60,13 +60,13 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#58CC02]/15 text-[#58CC02] text-[11px] font-bold tracking-wide">
-              Günlük Pratik
+              Daily Practice
             </span>
             <h1 className="text-xl font-extrabold tracking-tight">
-              Karışık Tekrar Seansı
+              Mixed Review Session
             </h1>
             <p className="text-[13px] font-medium text-[var(--text-secondary)] leading-relaxed">
-              Boşluk doldurma, dinleme, eşleştirme, yazma ve telaffuz · 10 soru
+              Fill in the blank, listening, matching, typing & speaking · 10 questions
             </p>
           </div>
           <div className="p-2.5 rounded-xl bg-[#58CC02]/15 text-[#58CC02] shrink-0">
@@ -75,9 +75,9 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
         </div>
 
         <div className="flex items-center gap-3 text-[12px] font-semibold text-[var(--text-secondary)]">
-          <span>📚 {activeWords.length} aktif kelime</span>
+          <span>📚 {activeWords.length} active words</span>
           <span>·</span>
-          <span>⏰ {dueCount} tekrar bekliyor</span>
+          <span>⏰ {dueCount} due for review</span>
         </div>
 
         <TactileButton
@@ -86,7 +86,7 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
           fullWidth
           onClick={() => startMode('mixed', 10)}
         >
-          Pratiğe Başla (10 Soru)
+          Start Practice (10 Questions)
         </TactileButton>
       </div>
 
@@ -99,10 +99,10 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-[14px] text-[#FF4B4B]">
-                Bugün Kurtar ({weakWords.length})
+                Rescue Weak Words ({weakWords.length})
               </h3>
               <p className="text-[12px] font-medium text-[var(--text-secondary)] truncate">
-                Zorlandığın kelimelerle hızlı tekrar
+                Quick drill on words you missed
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
             size="sm"
             onClick={() => startMode('weak', Math.min(5, Math.max(3, weakWords.length)))}
           >
-            Başlat
+            Start
           </TactileButton>
         </div>
       )}
@@ -126,9 +126,9 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
           <div className="w-10 h-10 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
             <Headphones size={20} />
           </div>
-          <div className="font-bold text-[14px]">Dinleme Odağı</div>
+          <div className="font-bold text-[14px]">Listening Focus</div>
           <p className="text-[12px] font-medium text-[var(--text-secondary)] leading-snug">
-            Kulak aşinalığı ve cümle anlama (8 soru)
+            Ear training & comprehension (8 questions)
           </p>
         </button>
 
@@ -140,11 +140,11 @@ export function PracticeTab({ onGoToCards }: PracticeTabProps) {
           <div className="w-10 h-10 rounded-xl bg-[#CE82FF]/15 text-[#CE82FF] flex items-center justify-center">
             <Mic size={20} />
           </div>
-          <div className="font-bold text-[14px]">Telaffuz Odağı</div>
+          <div className="font-bold text-[14px]">Speaking Focus</div>
           <p className="text-[12px] font-medium text-[var(--text-secondary)] leading-snug">
             {micAvailable
-              ? 'Mikrofonla İspanyolca söyle (6 soru)'
-              : 'Sesli dinle & seç pratiği (6 soru)'}
+              ? 'Speak Spanish aloud with mic (6 questions)'
+              : 'Audio listening & recognition (6 questions)'}
           </p>
         </button>
       </div>

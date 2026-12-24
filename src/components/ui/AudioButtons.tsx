@@ -34,22 +34,22 @@ export function AudioButtons({
       <button
         type="button"
         onClick={play(1.0)}
-        aria-label="Normal hızda dinle"
-        title="Normal hızda dinle"
+        aria-label="Listen at normal speed"
+        title="Listen at normal speed"
         className={`${dims} inline-flex items-center justify-center gap-1.5 bg-[#1CB0F6]/15 hover:bg-[#1CB0F6]/25 text-[#1CB0F6] border border-[#1CB0F6]/35 active:scale-95 transition-all cursor-pointer`}
       >
         <Volume2 size={iconSize} strokeWidth={2.2} />
-        {size === 'md' && <span className="text-xs font-bold">Dinle</span>}
+        {size === 'md' && <span className="text-xs font-bold">Listen</span>}
       </button>
       <button
         type="button"
         onClick={play(0.62)}
-        aria-label="Yavaş hızda dinle"
-        title="Yavaş hızda dinle (kaplumbağa modu)"
+        aria-label="Listen slowly"
+        title="Listen slowly"
         className={`${dims} inline-flex items-center justify-center gap-1.5 bg-[var(--bg-elevated)] hover:bg-[#1CB0F6]/15 text-[var(--text-secondary)] hover:text-[#1CB0F6] border border-[var(--border-subtle)] active:scale-95 transition-all cursor-pointer`}
       >
         <Turtle size={iconSize} strokeWidth={2.1} />
-        {size === 'md' && <span className="text-xs font-bold">Yavaş</span>}
+        {size === 'md' && <span className="text-xs font-bold">Slow</span>}
       </button>
     </div>
   );

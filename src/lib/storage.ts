@@ -29,7 +29,7 @@ export function createDefaultState(): AppState {
     settings: {
       theme: 'dark',
       accent: 'es-ES',
-      showTurkishHints: true,
+      showTurkishHints: false,
       soundEffects: true,
       micEnabled: true,
       dailyGoal: 15,

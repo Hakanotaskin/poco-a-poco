@@ -53,7 +53,7 @@ export function MatchPairsQuestion({ question, locked, onComplete }: Props) {
   return (
     <div className="space-y-4">
       <div className="text-xs font-extrabold uppercase tracking-wider text-[#1CB0F6]">
-        Eşleşen çiftlere dokun
+        Tap matching pairs
       </div>
 
       <div className="grid grid-cols-2 gap-3">

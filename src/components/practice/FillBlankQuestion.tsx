@@ -16,7 +16,7 @@ export function FillBlankQuestion({ question, selected, locked, onSelect }: Prop
   return (
     <div className="space-y-4">
       <div className="text-[12px] font-bold tracking-wide text-[#1CB0F6]">
-        Cümledeki boşluğu tamamla
+        Fill in the blank
       </div>
 
       <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-4 space-y-2.5">

@@ -87,10 +87,10 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
   if (!current) return null;
 
   const phaseLabel: Record<Phase, string> = {
-    word: 'Kelime okunuyor...',
-    pause_word: 'Şimdi sen sesli tekrar et 🗣️',
-    sentence: 'Örnek cümle okunuyor...',
-    pause_sentence: 'Cümleyi sesli tekrar et 🗣️',
+    word: 'Playing word...',
+    pause_word: 'Repeat aloud now 🗣️',
+    sentence: 'Playing example sentence...',
+    pause_sentence: 'Repeat the sentence aloud 🗣️',
   };
 
   return (
@@ -98,7 +98,7 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
       <div className="flex items-center justify-between">
         <div className="inline-flex items-center gap-2 text-[#1CB0F6] font-black text-sm">
           <Headphones size={18} />
-          <span>Dinle & Tekrarla ({index + 1}/{words.length})</span>
+          <span>Listen & Repeat ({index + 1}/{words.length})</span>
         </div>
         <button
           type="button"
@@ -107,7 +107,7 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
             onClose();
           }}
           className="p-2 rounded-xl hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
-          aria-label="Kapat"
+          aria-label="Close"
         >
           <X size={20} />
         </button>
@@ -144,7 +144,7 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
           onClick={() => setPlaying((p) => !p)}
         >
           {playing ? <Pause size={18} /> : <Play size={18} />}
-          {playing ? 'Duraklat' : 'Devam Et'}
+          {playing ? 'Pause' : 'Resume'}
         </TactileButton>
         <TactileButton
           variant="surface"
@@ -155,7 +155,7 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
           }}
         >
           <SkipForward size={18} />
-          Sonraki
+          Next
         </TactileButton>
       </div>
     </div>

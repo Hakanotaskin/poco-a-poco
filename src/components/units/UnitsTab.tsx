@@ -19,9 +19,9 @@ export function UnitsTab() {
       {/* Sub-navigation pills */}
       <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
         {[
-          { id: 'units' as SubView, label: 'Üniteler' },
-          { id: 'dictionary' as SubView, label: 'Sözlük' },
-          { id: 'settings' as SubView, label: 'Ayarlar' },
+          { id: 'units' as SubView, label: 'Units' },
+          { id: 'dictionary' as SubView, label: 'Dictionary' },
+          { id: 'settings' as SubView, label: 'Settings' },
         ].map((item) => (
           <button
             key={item.id}
@@ -42,10 +42,10 @@ export function UnitsTab() {
       {subView !== 'settings' && (
         <div className="grid grid-cols-2 gap-2.5">
           <TactileButton variant="surface" size="sm" onClick={() => setShowAdd(true)}>
-            <Plus size={16} /> Kelime Ekle
+            <Plus size={16} /> Add Word
           </TactileButton>
           <TactileButton variant="surface" size="sm" onClick={() => setShowImport(true)}>
-            <Upload size={16} /> Duolingo İçe Aktar
+            <Upload size={16} /> Import Words
           </TactileButton>
         </div>
       )}

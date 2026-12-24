@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'DuoEspañol — Günlük İspanyolca Tekrar',
+        name: 'DuoEspañol — Daily Spanish Review',
         short_name: 'DuoEspañol',
-        description: 'Duolingo İspanyolca kelime, cümle ve telaffuz tekrar uygulaması',
+        description: 'Duolingo-aligned Spanish vocabulary, sentence, and pronunciation review app',
         theme_color: '#131F24',
         background_color: '#131F24',
         display: 'standalone',

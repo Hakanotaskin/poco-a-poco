@@ -43,7 +43,7 @@ export function AddWordModal({ onClose }: AddWordModalProps) {
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 space-y-4 animate-slide-up">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-black">Yeni Kelime Ekle</h3>
+          <h3 className="text-lg font-extrabold">Add New Word</h3>
           <button
             type="button"
             onClick={onClose}
@@ -58,37 +58,37 @@ export function AddWordModal({ onClose }: AddWordModalProps) {
             required
             value={es}
             onChange={(e) => setEs(e.target.value)}
-            placeholder="İspanyolca (ör. la biblioteca)"
+            placeholder="Spanish (e.g. la biblioteca)"
             className="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[var(--bg-app)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold"
           />
           <input
             required
             value={en}
             onChange={(e) => setEn(e.target.value)}
-            placeholder="İngilizce (ör. the library)"
+            placeholder="English (e.g. the library)"
             className="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[var(--bg-app)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold"
           />
           <input
             value={tr}
             onChange={(e) => setTr(e.target.value)}
-            placeholder="Türkçe ipucu (opsiyonel, ör. kütüphane)"
+            placeholder="Turkish hint (optional, e.g. kütüphane)"
             className="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[var(--bg-app)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold"
           />
           <input
             value={exampleEs}
             onChange={(e) => setExampleEs(e.target.value)}
-            placeholder="Örnek İspanyolca cümle (opsiyonel)"
+            placeholder="Example Spanish sentence (optional)"
             className="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[var(--bg-app)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold"
           />
           <input
             value={exampleEn}
             onChange={(e) => setExampleEn(e.target.value)}
-            placeholder="Örnek cümle çevirisi (opsiyonel)"
+            placeholder="Example translation (optional)"
             className="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-[var(--bg-app)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold"
           />
 
           <TactileButton type="submit" variant="green" fullWidth>
-            KELİMEYİ KAYDET
+            Save Word
           </TactileButton>
         </form>
       </div>

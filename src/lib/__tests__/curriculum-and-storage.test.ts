@@ -60,7 +60,7 @@ describe('Storage layer & Duolingo word importer', () => {
     expect(emptyState.enabledUnits).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(emptyState.settings.theme).toBe('dark');
     expect(emptyState.settings.accent).toBe('es-ES');
-    expect(emptyState.settings.showTurkishHints).toBe(true);
+    expect(emptyState.settings.showTurkishHints).toBe(false);
 
     localStorage.setItem(STORAGE_KEY, '{corrupt json!!!');
     const recovered = loadAppState();

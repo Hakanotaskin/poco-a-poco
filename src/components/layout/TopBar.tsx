@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Flame } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-const DAY_LABELS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function getCurrentWeekDates(): string[] {
   const now = new Date();
@@ -56,8 +56,8 @@ export function TopBar() {
           <button
             type="button"
             onClick={() => setShowWeek((s) => !s)}
-            aria-label="Haftalık seriyi göster"
-            title="Haftalık takvimi aç/kapat"
+            aria-label="Toggle weekly streak"
+            title="Toggle weekly activity"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FFC800]/12 border border-[#FFC800]/30 text-[#FFC800] hover:bg-[#FFC800]/20 transition-colors cursor-pointer"
           >
             <Flame size={15} fill="currentColor" />

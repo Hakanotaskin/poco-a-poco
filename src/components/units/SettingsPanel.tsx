@@ -13,10 +13,10 @@ export function SettingsPanel() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `duo-espanol-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `duo-espanol-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupMsg('Yedek dosyası indirildi.');
+    setBackupMsg('Backup downloaded.');
   };
 
   const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,7 +25,7 @@ export function SettingsPanel() {
     const reader = new FileReader();
     reader.onload = () => {
       const ok = importBackup(String(reader.result ?? ''));
-      setBackupMsg(ok ? 'Yedek başarıyla geri yüklendi!' : 'Geçersiz yedek dosyası.');
+      setBackupMsg(ok ? 'Backup restored successfully!' : 'Invalid backup file.');
     };
     reader.readAsText(file);
   };
@@ -69,33 +69,33 @@ export function SettingsPanel() {
       {/* Theme */}
       <div className="p-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-between">
         <div>
-          <div className="font-extrabold text-sm">Görünüm Teması</div>
-          <div className="text-xs font-bold text-[var(--text-secondary)]">
-            Koyu (Duolingo tarzı) veya Açık
+          <div className="font-bold text-sm">Appearance</div>
+          <div className="text-xs font-medium text-[var(--text-secondary)]">
+            Dark or Light theme
           </div>
         </div>
         <div className="inline-flex rounded-xl bg-[var(--bg-elevated)] p-1 gap-1">
           <button
             type="button"
             onClick={() => updateSettings({ theme: 'dark' })}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
               state.settings.theme === 'dark'
                 ? 'bg-[#1CB0F6] text-[#131F24]'
                 : 'text-[var(--text-secondary)]'
             }`}
           >
-            <Moon size={14} /> Koyu
+            <Moon size={14} /> Dark
           </button>
           <button
             type="button"
             onClick={() => updateSettings({ theme: 'light' })}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
               state.settings.theme === 'light'
                 ? 'bg-[#1CB0F6] text-[#131F24]'
                 : 'text-[var(--text-secondary)]'
             }`}
           >
-            <Sun size={14} /> Açık
+            <Sun size={14} /> Light
           </button>
         </div>
       </div>
@@ -103,9 +103,9 @@ export function SettingsPanel() {
       {/* Accent */}
       <div className="p-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-between">
         <div>
-          <div className="font-extrabold text-sm">İspanyolca Aksan</div>
-          <div className="text-xs font-bold text-[var(--text-secondary)]">
-            Seslendirme ve mikrofon dili
+          <div className="font-bold text-sm">Spanish Accent</div>
+          <div className="text-xs font-medium text-[var(--text-secondary)]">
+            Audio playback & speech recognition
           </div>
         </div>
         <div className="inline-flex rounded-xl bg-[var(--bg-elevated)] p-1 gap-1">
@@ -114,13 +114,13 @@ export function SettingsPanel() {
               key={acc}
               type="button"
               onClick={() => updateSettings({ accent: acc })}
-              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                 state.settings.accent === acc
                   ? 'bg-[#58CC02] text-[#131F24]'
                   : 'text-[var(--text-secondary)]'
               }`}
             >
-              {acc === 'es-ES' ? '🇪🇸 İspanya' : '🇲🇽 Latin'}
+              {acc === 'es-ES' ? '🇪🇸 Spain' : '🇲🇽 LatAm'}
             </button>
           ))}
         </div>
@@ -129,9 +129,9 @@ export function SettingsPanel() {
       {/* Daily Goal */}
       <div className="p-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
         <div>
-          <div className="font-bold text-sm">Günlük Hedef</div>
+          <div className="font-bold text-sm">Daily Goal</div>
           <div className="text-xs font-medium text-[var(--text-secondary)]">
-            Günde kaç kelime/soru tekrar etmeli?
+            Cards or questions per day
           </div>
         </div>
         <div className="inline-flex rounded-xl bg-[var(--bg-elevated)] p-1 gap-1">
@@ -153,8 +153,8 @@ export function SettingsPanel() {
       </div>
 
       <ToggleRow
-        label="Türkçe İpuçları"
-        desc="İngilizce çevirinin altında küçük Türkçe anlam göster"
+        label="Turkish Hints"
+        desc="Show optional Turkish translation under English"
         checked={state.settings.showTurkishHints}
         onToggle={() =>
           updateSettings({ showTurkishHints: !state.settings.showTurkishHints })
@@ -162,28 +162,28 @@ export function SettingsPanel() {
       />
 
       <ToggleRow
-        label="Ses Efektleri"
-        desc="Doğru, yanlış ve kart çevirme sesleri"
+        label="Sound Effects"
+        desc="Chimes for correct, wrong, and card flips"
         checked={state.settings.soundEffects}
         onToggle={() => updateSettings({ soundEffects: !state.settings.soundEffects })}
       />
 
       <ToggleRow
-        label="Mikrofonlu Konuşma Soruları"
-        desc="Pratik seanslarına sesli telaffuz soruları ekle"
+        label="Speaking Exercises"
+        desc="Include microphone pronunciation drills in Practice"
         checked={state.settings.micEnabled}
         onToggle={() => updateSettings({ micEnabled: !state.settings.micEnabled })}
       />
 
       {/* Backup / Restore */}
       <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-3">
-        <div className="font-extrabold text-sm">İlerleme Yedeği (Cihaz Aktarımı)</div>
+        <div className="font-bold text-sm">Progress Backup (Device Transfer)</div>
         <div className="grid grid-cols-2 gap-2.5">
           <TactileButton variant="blue" size="sm" onClick={handleDownload}>
-            <Download size={15} /> Yedek İndir
+            <Download size={15} /> Export JSON
           </TactileButton>
-          <label className="min-h-[40px] px-3.5 py-2 text-sm rounded-xl inline-flex items-center justify-center gap-2 font-extrabold bg-[var(--bg-elevated)] hover:bg-[var(--border-subtle)] border-2 border-[var(--border-subtle)] border-b-4 cursor-pointer">
-            <Upload size={15} /> Yedek Yükle
+          <label className="min-h-[44px] px-3.5 py-2 text-[13px] rounded-xl inline-flex items-center justify-center gap-2 font-bold bg-[var(--bg-elevated)] hover:bg-[var(--border-subtle)] border border-[var(--border-subtle)] cursor-pointer">
+            <Upload size={15} /> Restore JSON
             <input
               type="file"
               accept="application/json"
@@ -192,20 +192,20 @@ export function SettingsPanel() {
             />
           </label>
         </div>
-        {backupMsg && <p className="text-xs font-extrabold text-[#58CC02]">{backupMsg}</p>}
+        {backupMsg && <p className="text-xs font-bold text-[#58CC02]">{backupMsg}</p>}
       </div>
 
       <button
         type="button"
         onClick={() => {
-          if (window.confirm('Tüm SRS ilerlemeni ve serini sıfırlamak istediğine emin misin?')) {
+          if (window.confirm('Reset all SRS progress and streak history?')) {
             resetAllProgress();
-            setBackupMsg('İlerleme sıfırlandı.');
+            setBackupMsg('Progress reset.');
           }
         }}
-        className="w-full py-2.5 text-xs font-extrabold text-[#FF4B4B] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+        className="w-full py-2.5 text-xs font-bold text-[#FF4B4B] inline-flex items-center justify-center gap-1.5 cursor-pointer"
       >
-        <RotateCcw size={14} /> İlerlemeyi Sıfırla
+        <RotateCcw size={14} /> Reset Progress
       </button>
     </div>
   );

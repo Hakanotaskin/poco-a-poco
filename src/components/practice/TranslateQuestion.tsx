@@ -17,7 +17,7 @@ export function TranslateQuestion({ question, selected, locked, onSelect }: Prop
   return (
     <div className="space-y-4">
       <div className="text-[12px] font-bold tracking-wide text-[#1CB0F6]">
-        {isEsToEn ? 'Doğru İngilizce karşılığı seç' : 'Doğru İspanyolca karşılığı seç'}
+        {isEsToEn ? 'Choose the English meaning' : 'Choose the Spanish translation'}
       </div>
 
       <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 flex flex-col items-center text-center gap-2.5">

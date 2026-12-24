@@ -10,11 +10,11 @@ export function UnitList() {
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-sm font-black uppercase tracking-wider text-[var(--text-secondary)]">
-          Section 1 · Üniteler (1–10)
+        <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+          Section 1 · Units (1–10)
         </h2>
-        <span className="text-xs font-extrabold text-[#58CC02]">
-          {state.enabledUnits.length}/10 aktif
+        <span className="text-xs font-bold text-[#58CC02]">
+          {state.enabledUnits.length}/10 active
         </span>
       </div>
 
@@ -44,16 +44,16 @@ export function UnitList() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-black text-[#1CB0F6]">Unit {u.unit}</span>
                     {u.unit === 8 && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#FFC800]/20 text-[#FFC800] text-[10px] font-black">
-                        Seviyen · 8.5
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFC800]/20 text-[#FFC800] text-[10px] font-bold">
+                        Your level · 8.5
                       </span>
                     )}
                   </div>
-                  <div className="font-black text-sm text-[var(--text-primary)] truncate">
+                  <div className="font-bold text-sm text-[var(--text-primary)] truncate">
                     {u.title}
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-secondary)] truncate">
-                    {u.titleTr} · {unitWords.length} kelime
+                  <div className="text-xs font-medium text-[var(--text-secondary)] truncate">
+                    {unitWords.length} words
                   </div>
                 </div>
               </div>
@@ -78,7 +78,7 @@ export function UnitList() {
                   />
                 </div>
                 <span className="text-[11px] font-extrabold text-[var(--text-secondary)]">
-                  {strongCount}/{unitWords.length} güçlü
+                  {strongCount}/{unitWords.length} mastered
                 </span>
               </div>
             )}

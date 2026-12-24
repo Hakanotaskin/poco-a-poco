@@ -28,9 +28,9 @@ export function WordDictionary() {
   };
 
   const masteryText = {
-    new: 'Yeni',
-    learning: 'Öğreniliyor',
-    strong: 'Güçlü',
+    new: 'New',
+    learning: 'Learning',
+    strong: 'Mastered',
   };
 
   return (
@@ -44,19 +44,19 @@ export function WordDictionary() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="İspanyolca, İngilizce veya Türkçe ara..."
+          placeholder="Search Spanish or English..."
           className="w-full min-h-[46px] pl-10 pr-4 py-2 rounded-2xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-sm font-bold text-[var(--text-primary)]"
         />
       </div>
 
       <div className="text-xs font-extrabold text-[var(--text-secondary)] px-1">
-        {filtered.length} kelime gösteriliyor
+        Showing {filtered.length} words
       </div>
 
       <div className="space-y-2">
         {filtered.length === 0 && (
           <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 text-center text-sm font-medium text-[var(--text-secondary)]">
-            “{query}” için eşleşen kelime bulunamadı.
+            No matching words found for “{query}”.
           </div>
         )}
         {filtered.map((w) => {
@@ -84,7 +84,7 @@ export function WordDictionary() {
                     {masteryText[level]}
                   </span>
                   <span className="text-[10px] font-bold text-[var(--text-secondary)]">
-                    {w.unit === 'custom' ? 'Özel' : `U${w.unit}`}
+                    {w.unit === 'custom' ? 'Custom' : `U${w.unit}`}
                   </span>
                 </div>
                 <div className="text-xs font-bold text-[var(--text-secondary)] mt-0.5">
@@ -99,7 +99,7 @@ export function WordDictionary() {
                   <button
                     type="button"
                     onClick={() => deleteCustomWord(w.id)}
-                    aria-label="Kelimeyi sil"
+                    aria-label="Delete word"
                     className="h-9 w-9 rounded-xl inline-flex items-center justify-center bg-[#FF4B4B]/15 text-[#FF4B4B] hover:bg-[#FF4B4B]/25 cursor-pointer"
                   >
                     <Trash2 size={15} />

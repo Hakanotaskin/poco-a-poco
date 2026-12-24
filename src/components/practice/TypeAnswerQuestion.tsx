@@ -40,7 +40,7 @@ export function TypeAnswerQuestion({
   return (
     <div className="space-y-4">
       <div className="text-[12px] font-bold tracking-wide text-[#1CB0F6]">
-        İspanyolcasını yaz
+        Type in Spanish
       </div>
 
       <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 text-center space-y-1.5">
@@ -62,7 +62,7 @@ export function TypeAnswerQuestion({
               onSubmit();
             }
           }}
-          placeholder="İspanyolca yaz..."
+          placeholder="Type in Spanish..."
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"

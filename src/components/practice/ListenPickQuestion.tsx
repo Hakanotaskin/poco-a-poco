@@ -21,13 +21,13 @@ export function ListenPickQuestion({ question, selected, locked, onSelect }: Pro
   return (
     <div className="space-y-4">
       <div className="text-[12px] font-bold tracking-wide text-[#1CB0F6]">
-        Dinle ve doğru anlamı seç
+        Listen and choose the meaning
       </div>
 
       <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 flex flex-col items-center gap-2.5">
         <AudioButtons text={question.audioText} size="lg" />
         <p className="text-[12px] font-medium text-[var(--text-secondary)]">
-          Tekrar dinlemek için dokun (normal veya yavaş)
+          Tap to replay (normal or slow speed)
         </p>
       </div>
 
