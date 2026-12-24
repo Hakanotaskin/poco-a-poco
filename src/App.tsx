@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopBar } from './components/layout/TopBar';
 import { BottomNav, type AppTab } from './components/layout/BottomNav';
+import { FlashcardsTab } from './components/flashcards/FlashcardsTab';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<AppTab>('cards');
@@ -11,11 +12,7 @@ function AppContent() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
       <TopBar />
       <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-28">
-        {activeTab === 'cards' && (
-          <div className="text-center py-12 text-[var(--text-secondary)] font-bold">
-            Kartlar yükleniyor...
-          </div>
-        )}
+        {activeTab === 'cards' && <FlashcardsTab />}
         {activeTab === 'practice' && (
           <div className="text-center py-12 text-[var(--text-secondary)] font-bold">
             Pratik yükleniyor...
