@@ -13,8 +13,9 @@ export function AccentBar({ onInsert, disabled }: AccentBarProps) {
           key={ch}
           type="button"
           disabled={disabled}
+          onMouseDown={(e) => e.preventDefault()}
           onClick={() => onInsert(ch)}
-          className="min-w-[38px] min-h-[40px] px-2.5 rounded-xl font-extrabold text-base bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border-2 border-[var(--border-subtle)] border-b-4 active:border-b-2 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-40"
+          className="min-w-[40px] min-h-[42px] px-2.5 rounded-xl font-bold text-[15px] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-subtle)] active:scale-95 transition-all cursor-pointer disabled:opacity-40"
         >
           {ch}
         </button>

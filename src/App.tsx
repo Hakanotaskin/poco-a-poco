@@ -13,9 +13,11 @@ function AppContent() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
       <TopBar />
-      <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-28">
+      <main className="flex-1 max-w-md w-full mx-auto px-4 pt-3.5 pb-24">
         {activeTab === 'cards' && <FlashcardsTab />}
-        {activeTab === 'practice' && <PracticeTab />}
+        {activeTab === 'practice' && (
+          <PracticeTab onGoToCards={() => setActiveTab('cards')} />
+        )}
         {activeTab === 'units' && <UnitsTab />}
       </main>
       <BottomNav

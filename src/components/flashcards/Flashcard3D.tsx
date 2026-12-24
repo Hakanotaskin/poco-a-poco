@@ -65,9 +65,9 @@ export function Flashcard3D({
 
   const swipeGlow =
     dragX > 35
-      ? 'ring-4 ring-[#58CC02]/70'
+      ? 'ring-2 ring-[#58CC02]'
       : dragX < -35
-      ? 'ring-4 ring-[#FF4B4B]/70'
+      ? 'ring-2 ring-[#FF4B4B]'
       : '';
 
   const wordColorClass =
@@ -85,22 +85,21 @@ export function Flashcard3D({
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
       style={{
-        transform: `translateX(${dragX}px) rotate(${dragX * 0.05}deg)`,
+        transform: `translateX(${dragX}px) rotate(${dragX * 0.04}deg)`,
         transition: dragX === 0 ? 'transform 0.25s ease-out' : 'none',
       }}
     >
-      {/* Absolute swipe indicator pills (no vertical layout jump) */}
       {flipped && dragX > 35 && (
-        <div className="pointer-events-none absolute -top-9 inset-x-0 z-10 text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02] text-[#131F24] text-xs font-black shadow-md">
-            BİLİYORUM →
+        <div className="pointer-events-none absolute -top-8 inset-x-0 z-10 text-center">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02] text-[#131F24] text-[11px] font-bold shadow-md">
+            Biliyorum →
           </span>
         </div>
       )}
       {flipped && dragX < -35 && (
-        <div className="pointer-events-none absolute -top-9 inset-x-0 z-10 text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#FF4B4B] text-white text-xs font-black shadow-md">
-            ← TEKRAR ET
+        <div className="pointer-events-none absolute -top-8 inset-x-0 z-10 text-center">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#FF4B4B] text-white text-[11px] font-bold shadow-md">
+            ← Tekrar Et
           </span>
         </div>
       )}
@@ -113,25 +112,25 @@ export function Flashcard3D({
           }
           if (Math.abs(dragX) < 12) onFlip();
         }}
-        className={`relative w-full min-h-[340px] preserve-3d transition-transform duration-500 cursor-pointer rounded-3xl ${
+        className={`relative w-full min-h-[320px] preserve-3d transition-transform duration-500 cursor-pointer rounded-2xl ${
           flipped ? 'rotate-y-180' : ''
         } ${swipeGlow}`}
       >
         {/* FRONT FACE */}
-        <div className="absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] border-b-[6px] p-6 flex flex-col items-center justify-between shadow-lg">
-          <div className="w-full flex items-center justify-between">
+        <div className="absolute inset-0 backface-hidden rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 flex flex-col items-center justify-between shadow-lg">
+          <div className="w-full flex items-center justify-between gap-2">
             <GenderBadge gender={word.gender} pos={word.pos} wordEs={word.es} />
-            <span className="text-xs font-extrabold text-[var(--text-secondary)]">
+            <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
               {word.unit === 'custom' ? 'Özel' : `Unit ${word.unit}`}
             </span>
           </div>
 
           <div className="flex flex-col items-center text-center gap-3 my-4">
-            <h2 className={`text-4xl font-black tracking-tight ${wordColorClass}`}>
+            <h2 className={`text-[32px] leading-tight font-extrabold tracking-tight ${wordColorClass}`}>
               {word.es}
             </h2>
             {word.phonetic && (
-              <span className="text-sm font-bold text-[var(--text-secondary)] bg-[var(--bg-elevated)] px-3 py-1 rounded-full">
+              <span className="text-[13px] font-medium text-[var(--text-secondary)] bg-[var(--bg-elevated)] px-3 py-0.5 rounded-lg">
                 /{word.phonetic}/
               </span>
             )}
@@ -140,42 +139,42 @@ export function Flashcard3D({
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--text-secondary)]">
-            <RotateCw size={14} />
-            <span>Anlamı & cümleyi görmek için dokun</span>
+          <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-secondary)]">
+            <RotateCw size={13} />
+            <span>Anlamı görmek için dokun</span>
           </div>
         </div>
 
         {/* BACK FACE */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-[var(--bg-card)] border-2 border-[#1CB0F6]/50 border-b-[6px] p-5 flex flex-col justify-between shadow-lg overflow-y-auto">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <span className={`text-xl font-black ${wordColorClass}`}>{word.es}</span>
+        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-[var(--bg-card)] border border-[#1CB0F6]/45 p-5 flex flex-col justify-between shadow-lg overflow-y-auto">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className={`text-lg font-extrabold ${wordColorClass}`}>{word.es}</span>
               <AudioButtons text={word.es} size="sm" stopPropagation />
             </div>
 
-            <div className="rounded-2xl bg-[var(--bg-elevated)] p-3.5 mb-3">
-              <div className="text-xl font-black text-[var(--text-primary)]">{word.en}</div>
+            <div className="rounded-xl bg-[var(--bg-elevated)] px-4 py-3">
+              <div className="text-lg font-bold text-[var(--text-primary)]">{word.en}</div>
               {state.settings.showTurkishHints && (
-                <div className="text-sm font-bold text-[#FFC800] mt-0.5">
+                <div className="text-[13px] font-semibold text-[#FFC800] mt-0.5">
                   🇹🇷 {word.tr}
                 </div>
               )}
             </div>
 
             {/* Example sentence */}
-            <div className="rounded-2xl bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3.5">
+            <div className="rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)]/80 px-4 py-3">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-extrabold text-[var(--text-primary)] leading-snug">
+                <p className="text-[14px] font-bold text-[var(--text-primary)] leading-snug">
                   “{word.exampleEs}”
                 </p>
                 <AudioButtons text={word.exampleEs} size="sm" stopPropagation />
               </div>
-              <p className="text-xs font-bold text-[var(--text-secondary)] mt-1.5">
+              <p className="text-[12px] font-medium text-[var(--text-secondary)] mt-1.5">
                 {word.exampleEn}
               </p>
               {state.settings.showTurkishHints && (
-                <p className="text-xs font-bold text-[#FFC800]/90 mt-0.5">
+                <p className="text-[12px] font-medium text-[#FFC800]/90 mt-0.5">
                   {word.exampleTr}
                 </p>
               )}
@@ -184,8 +183,8 @@ export function Flashcard3D({
             {word.conjugation && <ConjugationPeek conjugation={word.conjugation} />}
           </div>
 
-          <p className="text-[11px] font-bold text-center text-[var(--text-secondary)] mt-3">
-            Sola kaydır: Tekrar · Sağa kaydır: İyi · veya aşağıdan puanla
+          <p className="text-[11px] font-medium text-center text-[var(--text-secondary)] mt-3">
+            Sola kaydır: Tekrar · Sağa kaydır: İyi
           </p>
         </div>
       </div>

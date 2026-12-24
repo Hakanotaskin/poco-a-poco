@@ -54,6 +54,11 @@ export function WordDictionary() {
       </div>
 
       <div className="space-y-2">
+        {filtered.length === 0 && (
+          <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 text-center text-sm font-medium text-[var(--text-secondary)]">
+            “{query}” için eşleşen kelime bulunamadı.
+          </div>
+        )}
         {filtered.map((w) => {
           const level = getMasteryLevel(state.progress[w.id]);
           const esColor =

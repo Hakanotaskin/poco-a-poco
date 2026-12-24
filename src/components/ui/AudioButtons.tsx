@@ -22,12 +22,12 @@ export function AudioButtons({
 
   const dims =
     size === 'lg'
-      ? 'h-14 w-14 rounded-2xl'
+      ? 'h-12 w-12 rounded-2xl'
       : size === 'sm'
-      ? 'h-9 w-9 rounded-xl'
-      : 'h-11 w-11 rounded-xl';
+      ? 'h-10 w-10 rounded-xl'
+      : 'h-11 px-3.5 rounded-xl';
 
-  const iconSize = size === 'lg' ? 26 : size === 'sm' ? 16 : 20;
+  const iconSize = size === 'lg' ? 22 : size === 'sm' ? 16 : 18;
 
   return (
     <div className="inline-flex items-center gap-2">
@@ -36,18 +36,20 @@ export function AudioButtons({
         onClick={play(1.0)}
         aria-label="Normal hızda dinle"
         title="Normal hızda dinle"
-        className={`${dims} inline-flex items-center justify-center bg-[#1CB0F6] hover:bg-[#2EC0FF] text-[#131F24] border-b-4 border-[#1899D6] active:border-b-0 active:translate-y-0.5 transition-all cursor-pointer`}
+        className={`${dims} inline-flex items-center justify-center gap-1.5 bg-[#1CB0F6]/15 hover:bg-[#1CB0F6]/25 text-[#1CB0F6] border border-[#1CB0F6]/35 active:scale-95 transition-all cursor-pointer`}
       >
-        <Volume2 size={iconSize} strokeWidth={2.5} />
+        <Volume2 size={iconSize} strokeWidth={2.2} />
+        {size === 'md' && <span className="text-xs font-bold">Dinle</span>}
       </button>
       <button
         type="button"
         onClick={play(0.62)}
         aria-label="Yavaş hızda dinle"
         title="Yavaş hızda dinle (kaplumbağa modu)"
-        className={`${dims} inline-flex items-center justify-center bg-[var(--bg-elevated)] hover:bg-[#1CB0F6]/20 text-[#1CB0F6] border-2 border-[var(--border-subtle)] border-b-4 active:border-b-2 active:translate-y-0.5 transition-all cursor-pointer`}
+        className={`${dims} inline-flex items-center justify-center gap-1.5 bg-[var(--bg-elevated)] hover:bg-[#1CB0F6]/15 text-[var(--text-secondary)] hover:text-[#1CB0F6] border border-[var(--border-subtle)] active:scale-95 transition-all cursor-pointer`}
       >
-        <Turtle size={iconSize} strokeWidth={2.3} />
+        <Turtle size={iconSize} strokeWidth={2.1} />
+        {size === 'md' && <span className="text-xs font-bold">Yavaş</span>}
       </button>
     </div>
   );

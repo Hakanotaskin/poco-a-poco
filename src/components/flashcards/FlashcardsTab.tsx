@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
-import { Headphones, RotateCcw, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { Headphones, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { isDueWord, sortWordsForReview, type ReviewQuality } from '../../lib/srs';
 import { playChime } from '../../lib/soundEffects';
-import { speakSpanish } from '../../lib/speech';
+import { speakSpanish, stopSpeaking } from '../../lib/speech';
 import { Flashcard3D } from './Flashcard3D';
 import { ShadowingPlayer } from './ShadowingPlayer';
 import { TactileButton } from '../ui/TactileButton';
@@ -17,6 +17,10 @@ export function FlashcardsTab() {
   const [shadowing, setShadowing] = useState(false);
   const [sessionDoneCount, setSessionDoneCount] = useState(0);
   const [queueOffset, setQueueOffset] = useState(0);
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
 
   const deck = useMemo(() => {
     let base = activeWords;
@@ -52,7 +56,6 @@ export function FlashcardsTab() {
       setFlipped(false);
       setSessionDoneCount((c) => c + 1);
       if (quality === 1) {
-        // Keep near front to revisit soon
         setQueueOffset((o) => o + 1);
       } else {
         setQueueOffset(0);
@@ -85,42 +88,20 @@ export function FlashcardsTab() {
 
   return (
     <div className="space-y-4">
-      {/* Weak word rescue banner */}
-      {weakWords.length > 0 && filter !== 'weak' && (
-        <button
-          type="button"
-          onClick={() => {
-            setFilter('weak');
-            setFlipped(false);
-            setQueueOffset(0);
-          }}
-          className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#FF4B4B]/15 border-2 border-[#FF4B4B]/40 text-left cursor-pointer hover:bg-[#FF4B4B]/20 transition-colors"
-        >
-          <div className="flex items-center gap-2.5">
-            <ShieldAlert size={20} className="text-[#FF4B4B] shrink-0" />
-            <div>
-              <div className="text-sm font-black text-[#FF4B4B]">
-                Bugün Kurtar ({weakWords.length} kelime)
-              </div>
-              <div className="text-xs font-bold text-[var(--text-secondary)]">
-                Zorlandığın kelimeleri hızlıca pekiştir
-              </div>
-            </div>
-          </div>
-          <span className="text-xs font-black text-[#FF4B4B]">AÇ →</span>
-        </button>
-      )}
-
-      {/* Filter pills + Shadowing button */}
+      {/* Sleek single-row filter strip + Shadowing button */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {[
-            { id: 'due' as CardFilter, label: 'Bugün' },
-            { id: 'all' as CardFilter, label: `Tümü (${activeWords.length})` },
+            { id: 'due' as CardFilter, label: 'Bugün', accent: false },
             ...(weakWords.length > 0
-              ? [{ id: 'weak' as CardFilter, label: `Zayıf (${weakWords.length})` }]
+              ? [{ id: 'weak' as CardFilter, label: `Kurtar (${weakWords.length})`, accent: true }]
               : []),
-            ...state.enabledUnits.map((u) => ({ id: u as CardFilter, label: `U${u}` })),
+            { id: 'all' as CardFilter, label: `Tümü (${activeWords.length})`, accent: false },
+            ...state.enabledUnits.map((u) => ({
+              id: u as CardFilter,
+              label: `U${u}`,
+              accent: false,
+            })),
           ].map((chip) => {
             const active = filter === chip.id;
             return (
@@ -132,10 +113,14 @@ export function FlashcardsTab() {
                   setFlipped(false);
                   setQueueOffset(0);
                 }}
-                className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all cursor-pointer ${
+                className={`shrink-0 px-3 py-1.5 rounded-xl text-[12px] font-bold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1CB0F6] text-[#131F24] border-[#1899D6]'
-                    : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)]'
+                    ? chip.accent
+                      ? 'bg-[#FF4B4B] text-white border-[#FF4B4B]'
+                      : 'bg-[#1CB0F6] text-[#131F24] border-[#1CB0F6]'
+                    : chip.accent
+                    ? 'bg-[#FF4B4B]/12 text-[#FF4B4B] border-[#FF4B4B]/35'
+                    : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {chip.label}
@@ -149,16 +134,16 @@ export function FlashcardsTab() {
           onClick={() => setShadowing(true)}
           disabled={deck.length === 0}
           title="Eller Serbest Dinle & Tekrarla Modu"
-          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#CE82FF]/20 text-[#CE82FF] border-2 border-[#CE82FF]/40 hover:bg-[#CE82FF]/30 transition-colors cursor-pointer disabled:opacity-40"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold bg-[#CE82FF]/15 text-[#CE82FF] border border-[#CE82FF]/35 hover:bg-[#CE82FF]/25 transition-colors cursor-pointer disabled:opacity-40"
         >
-          <Headphones size={15} />
+          <Headphones size={14} />
           <span>Dinle</span>
         </button>
       </div>
 
-      {/* Card Area */}
+      {/* Main Card */}
       {currentWord ? (
-        <>
+        <div className="space-y-3.5">
           <Flashcard3D
             word={currentWord}
             flipped={flipped}
@@ -170,7 +155,7 @@ export function FlashcardsTab() {
           {/* Rating Controls */}
           {!flipped ? (
             <TactileButton variant="blue" size="lg" fullWidth onClick={handleFlip}>
-              KARTI ÇEVİR
+              Kartı Çevir
             </TactileButton>
           ) : (
             <div className="grid grid-cols-4 gap-2 animate-pop">
@@ -190,20 +175,20 @@ export function FlashcardsTab() {
           )}
 
           {sessionDoneCount > 0 && (
-            <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#58CC02]">
+            <div className="flex items-center justify-center gap-1.5 text-[12px] font-semibold text-[#58CC02]">
               <CheckCircle2 size={14} />
               <span>Bu oturumda {sessionDoneCount} kart tekrar edildi</span>
             </div>
           )}
-        </>
+        </div>
       ) : (
-        <div className="rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] p-8 text-center space-y-3">
-          <p className="text-lg font-black">Bu filtrede kelime yok 🎉</p>
-          <p className="text-sm font-bold text-[var(--text-secondary)]">
-            Harika! Başka bir filtre seçebilir veya Pratik sekmesine geçebilirsin.
+        <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-7 text-center space-y-3">
+          <p className="text-base font-bold">Bu filtrede kelime yok 🎉</p>
+          <p className="text-[13px] font-medium text-[var(--text-secondary)]">
+            Başka bir filtre seçebilir veya Pratik sekmesine geçebilirsin.
           </p>
           <TactileButton variant="blue" onClick={() => setFilter('all')}>
-            <RotateCcw size={16} />
+            <RotateCcw size={15} />
             Tüm Kelimeleri Göster
           </TactileButton>
         </div>

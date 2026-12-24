@@ -16,8 +16,8 @@ export function BottomNav({ activeTab, onChange, weakCount }: BottomNavProps) {
   ];
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-card)]/95 backdrop-blur-md border-t-2 border-[var(--border-subtle)] pb-safe">
-      <div className="max-w-lg mx-auto grid grid-cols-3 gap-2 px-3 pt-2">
+    <nav className="fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-card)]/92 backdrop-blur-md border-t border-[var(--border-subtle)] pb-safe">
+      <div className="max-w-md mx-auto grid grid-cols-3 px-2 pt-1.5">
         {items.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -26,16 +26,22 @@ export function BottomNav({ activeTab, onChange, weakCount }: BottomNavProps) {
               key={item.id}
               type="button"
               onClick={() => onChange(item.id)}
-              className={`relative flex flex-col items-center justify-center gap-1 py-2 rounded-2xl font-extrabold text-xs transition-all cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-bold text-[11px] transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#1CB0F6]/15 text-[#1CB0F6] border-2 border-[#1CB0F6]/40'
-                  : 'text-[var(--text-secondary)] border-2 border-transparent hover:bg-[var(--bg-elevated)]'
+                  ? 'text-[#1CB0F6]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <Icon size={22} strokeWidth={active ? 2.6 : 2.1} />
+              <div
+                className={`px-4 py-1 rounded-full transition-colors ${
+                  active ? 'bg-[#1CB0F6]/15' : 'bg-transparent'
+                }`}
+              >
+                <Icon size={20} strokeWidth={active ? 2.4 : 1.9} />
+              </div>
               <span>{item.label}</span>
               {item.badge !== undefined && (
-                <span className="absolute top-1.5 right-5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF4B4B] text-white text-[10px] font-black flex items-center justify-center">
+                <span className="absolute top-1 right-6 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FF4B4B] text-white text-[10px] font-bold flex items-center justify-center">
                   {item.badge}
                 </span>
               )}

@@ -10,7 +10,11 @@ import { isSpeechRecognitionSupported } from '../../lib/speech';
 import { PracticeSession } from './PracticeSession';
 import { TactileButton } from '../ui/TactileButton';
 
-export function PracticeTab() {
+interface PracticeTabProps {
+  onGoToCards?: () => void;
+}
+
+export function PracticeTab({ onGoToCards }: PracticeTabProps) {
   const { state, activeWords, weakWords, dueCount, today } = useApp();
   const [activeSession, setActiveSession] = useState<{
     mode: PracticeMode;
@@ -41,32 +45,36 @@ export function PracticeTab() {
         initialQuestions={activeSession.questions}
         onExit={() => setActiveSession(null)}
         onRestart={() => startMode(activeSession.mode, activeSession.count)}
+        onGoToCards={() => {
+          setActiveSession(null);
+          onGoToCards?.();
+        }}
       />
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {/* Main Hero Card */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#58CC02]/20 via-[var(--bg-card)] to-[#1CB0F6]/15 border-2 border-[#58CC02]/40 p-5 space-y-4">
+      <div className="rounded-2xl bg-[var(--bg-card)] border border-[#58CC02]/35 p-5 space-y-4 shadow-md">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#58CC02]/20 text-[#58CC02] text-xs font-black mb-2">
-              GÜNLÜK PRATİK
+          <div className="space-y-1">
+            <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#58CC02]/15 text-[#58CC02] text-[11px] font-bold tracking-wide">
+              Günlük Pratik
             </span>
-            <h1 className="text-2xl font-black tracking-tight">
-              Duolingo Tarzı Karışık Seans
+            <h1 className="text-xl font-extrabold tracking-tight">
+              Karışık Tekrar Seansı
             </h1>
-            <p className="text-sm font-bold text-[var(--text-secondary)] mt-1">
-              Boşluk doldurma, dinleme, eşleştirme, yazma ve telaffuz — 10 soru (~4 dk)
+            <p className="text-[13px] font-medium text-[var(--text-secondary)] leading-relaxed">
+              Boşluk doldurma, dinleme, eşleştirme, yazma ve telaffuz · 10 soru
             </p>
           </div>
-          <div className="p-3 rounded-2xl bg-[#58CC02]/20 text-[#58CC02] shrink-0">
-            <Sparkles size={26} />
+          <div className="p-2.5 rounded-xl bg-[#58CC02]/15 text-[#58CC02] shrink-0">
+            <Sparkles size={22} />
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-extrabold text-[var(--text-secondary)]">
+        <div className="flex items-center gap-3 text-[12px] font-semibold text-[var(--text-secondary)]">
           <span>📚 {activeWords.length} aktif kelime</span>
           <span>·</span>
           <span>⏰ {dueCount} tekrar bekliyor</span>
@@ -78,23 +86,23 @@ export function PracticeTab() {
           fullWidth
           onClick={() => startMode('mixed', 10)}
         >
-          PRATİĞE BAŞLA (10 SORU)
+          Pratiğe Başla (10 Soru)
         </TactileButton>
       </div>
 
       {/* Rescue weak words */}
       {weakWords.length > 0 && (
-        <div className="rounded-3xl bg-[#FF4B4B]/10 border-2 border-[#FF4B4B]/40 p-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-[#FF4B4B]/20 text-[#FF4B4B]">
-              <ShieldAlert size={22} />
+        <div className="rounded-2xl bg-[#FF4B4B]/10 border border-[#FF4B4B]/35 p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 rounded-xl bg-[#FF4B4B]/15 text-[#FF4B4B] shrink-0">
+              <ShieldAlert size={20} />
             </div>
-            <div>
-              <h3 className="font-black text-base text-[#FF4B4B]">
+            <div className="min-w-0">
+              <h3 className="font-bold text-[14px] text-[#FF4B4B]">
                 Bugün Kurtar ({weakWords.length})
               </h3>
-              <p className="text-xs font-bold text-[var(--text-secondary)]">
-                Zorlandığın kelimelerle 5 soruluk hızlı kurtarma
+              <p className="text-[12px] font-medium text-[var(--text-secondary)] truncate">
+                Zorlandığın kelimelerle hızlı tekrar
               </p>
             </div>
           </div>
@@ -113,13 +121,13 @@ export function PracticeTab() {
         <button
           type="button"
           onClick={() => startMode('listening', 8)}
-          className="rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] border-b-4 active:border-b-2 active:translate-y-0.5 p-4 text-left space-y-2 transition-all cursor-pointer"
+          className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#1CB0F6]/50 p-4 text-left space-y-2 transition-all active:scale-[0.98] cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#1CB0F6]/20 text-[#1CB0F6] flex items-center justify-center">
-            <Headphones size={22} />
+          <div className="w-10 h-10 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
+            <Headphones size={20} />
           </div>
-          <div className="font-black text-base">Dinleme Odağı</div>
-          <p className="text-xs font-bold text-[var(--text-secondary)]">
+          <div className="font-bold text-[14px]">Dinleme Odağı</div>
+          <p className="text-[12px] font-medium text-[var(--text-secondary)] leading-snug">
             Kulak aşinalığı ve cümle anlama (8 soru)
           </p>
         </button>
@@ -127,13 +135,13 @@ export function PracticeTab() {
         <button
           type="button"
           onClick={() => startMode('speaking', 6)}
-          className="rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] border-b-4 active:border-b-2 active:translate-y-0.5 p-4 text-left space-y-2 transition-all cursor-pointer"
+          className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#CE82FF]/50 p-4 text-left space-y-2 transition-all active:scale-[0.98] cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#CE82FF]/20 text-[#CE82FF] flex items-center justify-center">
-            <Mic size={22} />
+          <div className="w-10 h-10 rounded-xl bg-[#CE82FF]/15 text-[#CE82FF] flex items-center justify-center">
+            <Mic size={20} />
           </div>
-          <div className="font-black text-base">Telaffuz Odağı</div>
-          <p className="text-xs font-bold text-[var(--text-secondary)]">
+          <div className="font-bold text-[14px]">Telaffuz Odağı</div>
+          <p className="text-[12px] font-medium text-[var(--text-secondary)] leading-snug">
             {micAvailable
               ? 'Mikrofonla İspanyolca söyle (6 soru)'
               : 'Sesli dinle & seç pratiği (6 soru)'}

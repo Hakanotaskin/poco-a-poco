@@ -38,15 +38,15 @@ export function TypeAnswerQuestion({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="text-xs font-extrabold uppercase tracking-wider text-[#1CB0F6]">
+    <div className="space-y-4">
+      <div className="text-[12px] font-bold tracking-wide text-[#1CB0F6]">
         İspanyolcasını yaz
       </div>
 
-      <div className="rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] p-6 text-center space-y-2">
-        <h2 className="text-2xl font-black text-[var(--text-primary)]">{question.promptEn}</h2>
+      <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 text-center space-y-1.5">
+        <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{question.promptEn}</h2>
         {state.settings.showTurkishHints && (
-          <p className="text-sm font-bold text-[#FFC800]">🇹🇷 {question.hintTr}</p>
+          <p className="text-[13px] font-semibold text-[#FFC800]">🇹🇷 {question.hintTr}</p>
         )}
       </div>
 
@@ -67,7 +67,7 @@ export function TypeAnswerQuestion({
           autoCorrect="off"
           autoCapitalize="none"
           spellCheck={false}
-          className="w-full min-h-[54px] px-4 py-3 rounded-2xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-lg font-extrabold text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60"
+          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] focus:border-[#1CB0F6] outline-none text-[16px] font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60"
         />
         <AccentBar onInsert={insertChar} disabled={locked} />
       </div>

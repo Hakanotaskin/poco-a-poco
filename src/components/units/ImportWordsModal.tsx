@@ -26,7 +26,7 @@ export function ImportWordsModal({ onClose }: ImportWordsModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] p-5 space-y-4 animate-slide-up">
+      <div className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-5 space-y-4 animate-slide-up">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-black">Duolingo / CSV İçe Aktar</h3>
           <button

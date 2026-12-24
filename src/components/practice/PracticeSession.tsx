@@ -18,6 +18,7 @@ interface PracticeSessionProps {
   initialQuestions: PracticeQuestion[];
   onExit: () => void;
   onRestart: () => void;
+  onGoToCards?: () => void;
 }
 
 interface FeedbackState {
@@ -30,6 +31,7 @@ export function PracticeSession({
   initialQuestions,
   onExit,
   onRestart,
+  onGoToCards,
 }: PracticeSessionProps) {
   const { state, recordReview } = useApp();
   const [queue, setQueue] = useState<PracticeQuestion[]>(initialQuestions);
@@ -172,8 +174,13 @@ export function PracticeSession({
 
         <div className="space-y-2.5 pt-2">
           <TactileButton variant="green" size="lg" fullWidth onClick={onRestart}>
-            YENİ SEANS BAŞLAT
+            Yeni Seans Başlat
           </TactileButton>
+          {onGoToCards && (
+            <TactileButton variant="blue" fullWidth onClick={onGoToCards}>
+              Kartlara Geç
+            </TactileButton>
+          )}
           <TactileButton variant="surface" fullWidth onClick={onExit}>
             Pratik Menüsüne Dön
           </TactileButton>
@@ -295,9 +302,9 @@ export function PracticeSession({
       {feedback && <div className="h-36" />}
 
       {feedback && (
-        <div className="fixed bottom-[78px] inset-x-0 z-40 px-4">
+        <div className="fixed bottom-[68px] inset-x-0 z-40 px-4">
           <div
-            className={`max-w-lg mx-auto rounded-3xl p-4 border-2 space-y-3 shadow-2xl backdrop-blur-md animate-slide-up ${
+            className={`max-w-md mx-auto rounded-2xl p-4 border space-y-3 shadow-2xl backdrop-blur-md animate-slide-up ${
               feedback.status === 'correct'
                 ? 'bg-[var(--bg-card)]/95 border-[#58CC02]'
                 : feedback.status === 'skipped'

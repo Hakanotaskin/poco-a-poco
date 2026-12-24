@@ -126,6 +126,32 @@ export function SettingsPanel() {
         </div>
       </div>
 
+      {/* Daily Goal */}
+      <div className="p-3.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+        <div>
+          <div className="font-bold text-sm">Günlük Hedef</div>
+          <div className="text-xs font-medium text-[var(--text-secondary)]">
+            Günde kaç kelime/soru tekrar etmeli?
+          </div>
+        </div>
+        <div className="inline-flex rounded-xl bg-[var(--bg-elevated)] p-1 gap-1">
+          {[10, 15, 20, 30].map((goal) => (
+            <button
+              key={goal}
+              type="button"
+              onClick={() => updateSettings({ dailyGoal: goal })}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                state.settings.dailyGoal === goal
+                  ? 'bg-[#58CC02] text-[#131F24]'
+                  : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              {goal}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <ToggleRow
         label="Türkçe İpuçları"
         desc="İngilizce çevirinin altında küçük Türkçe anlam göster"

@@ -73,13 +73,13 @@ export function MatchPairsQuestion({ question, locked, onComplete }: Props) {
                   setSelectedEs(p.id);
                   tryMatch(p.id, selectedEn);
                 }}
-                className={`w-full min-h-[54px] px-3 py-2.5 rounded-2xl font-extrabold text-sm border-2 border-b-4 transition-all cursor-pointer ${
+                className={`w-full min-h-[48px] px-3 py-2 rounded-xl font-bold text-[13px] border transition-all cursor-pointer ${
                   matched
                     ? 'opacity-30 bg-[#58CC02]/15 border-[#58CC02]/40 text-[#58CC02]'
                     : wrong
                     ? 'animate-shake bg-[#FF4B4B]/20 border-[#FF4B4B] text-[#FF4B4B]'
                     : active
-                    ? 'bg-[#1CB0F6]/20 border-[#1CB0F6] text-[#1CB0F6]'
+                    ? 'bg-[#1CB0F6]/18 border-[#1CB0F6] text-[#1CB0F6]'
                     : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
@@ -104,13 +104,13 @@ export function MatchPairsQuestion({ question, locked, onComplete }: Props) {
                   setSelectedEn(p.id);
                   tryMatch(selectedEs, p.id);
                 }}
-                className={`w-full min-h-[54px] px-3 py-2.5 rounded-2xl font-extrabold text-sm border-2 border-b-4 transition-all cursor-pointer ${
+                className={`w-full min-h-[48px] px-3 py-2 rounded-xl font-bold text-[13px] border transition-all cursor-pointer ${
                   matched
                     ? 'opacity-30 bg-[#58CC02]/15 border-[#58CC02]/40 text-[#58CC02]'
                     : wrong
                     ? 'animate-shake bg-[#FF4B4B]/20 border-[#FF4B4B] text-[#FF4B4B]'
                     : active
-                    ? 'bg-[#1CB0F6]/20 border-[#1CB0F6] text-[#1CB0F6]'
+                    ? 'bg-[#1CB0F6]/18 border-[#1CB0F6] text-[#1CB0F6]'
                     : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
