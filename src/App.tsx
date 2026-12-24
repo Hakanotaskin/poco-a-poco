@@ -4,6 +4,7 @@ import { TopBar } from './components/layout/TopBar';
 import { BottomNav, type AppTab } from './components/layout/BottomNav';
 import { FlashcardsTab } from './components/flashcards/FlashcardsTab';
 import { PracticeTab } from './components/practice/PracticeTab';
+import { UnitsTab } from './components/units/UnitsTab';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<AppTab>('cards');
@@ -15,11 +16,7 @@ function AppContent() {
       <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-28">
         {activeTab === 'cards' && <FlashcardsTab />}
         {activeTab === 'practice' && <PracticeTab />}
-        {activeTab === 'units' && (
-          <div className="text-center py-12 text-[var(--text-secondary)] font-bold">
-            Üniteler yükleniyor...
-          </div>
-        )}
+        {activeTab === 'units' && <UnitsTab />}
       </main>
       <BottomNav
         activeTab={activeTab}
