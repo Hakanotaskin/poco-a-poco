@@ -10,11 +10,11 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon-512.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'DuoEspañol — Daily Spanish Review',
-        short_name: 'DuoEspañol',
-        description: 'Duolingo-aligned Spanish vocabulary, sentence, and pronunciation review app',
+        name: 'Poco a Poco — Daily Spanish Review',
+        short_name: 'Poco a Poco',
+        description: 'Step-by-step Spanish vocabulary, sentence, and pronunciation review app',
         theme_color: '#131F24',
         background_color: '#131F24',
         display: 'standalone',
@@ -22,10 +22,15 @@ export default defineConfig({
         start_url: './',
         icons: [
           {
-            src: 'icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
+            src: 'icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
             purpose: 'any maskable',
+          },
+          {
+            src: 'apple-touch-icon.png',
+            sizes: '180x180',
+            type: 'image/png',
           },
         ],
       },

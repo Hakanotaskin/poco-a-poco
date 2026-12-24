@@ -1,4 +1,4 @@
-name: Deploy DuoEspañol to GitHub Pages
+name: Deploy Poco a Poco to GitHub Pages
 
 on:
   push:
