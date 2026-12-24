@@ -1,5 +1,6 @@
 function stripPunctuationAndTrim(text: string): string {
   return text
+    .normalize('NFC')
     .toLowerCase()
     .replace(/[¿?¡!.,;:()"']/g, '')
     .replace(/\s+/g, ' ')
@@ -65,6 +66,13 @@ function levenshtein(a: string, b: string): number {
   return dp[n];
 }
 
+function calcSimilarity(a: string, b: string): number {
+  if (!a || !b) return 0;
+  const maxLen = Math.max(a.length, b.length);
+  const dist = levenshtein(a, b);
+  return Number((1 - dist / maxLen).toFixed(2));
+}
+
 export function evaluateSpokenAnswer(
   transcript: string,
   expected: string
@@ -73,9 +81,9 @@ export function evaluateSpokenAnswer(
   const normB = normalizeSpanish(expected);
   if (!normA || !normB) return { correct: false, similarity: 0 };
 
-  const maxLen = Math.max(normA.length, normB.length);
-  const dist = levenshtein(normA, normB);
-  const similarity = Number((1 - dist / maxLen).toFixed(2));
+  const fullSim = calcSimilarity(normA, normB);
+  const strippedSim = calcSimilarity(stripLeadingArticle(normA), stripLeadingArticle(normB));
+  const similarity = Math.max(fullSim, strippedSim);
   return {
     correct: similarity >= 0.8,
     similarity,

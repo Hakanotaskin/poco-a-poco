@@ -21,7 +21,7 @@ interface PracticeSessionProps {
 }
 
 interface FeedbackState {
-  correct: boolean;
+  status: 'correct' | 'wrong' | 'skipped';
   message: string;
   subMessage?: string;
 }
@@ -53,7 +53,7 @@ export function PracticeSession({
     skipSrs = false
   ) => {
     if (!current) return;
-    setFeedback({ correct, message, subMessage });
+    setFeedback({ status: correct ? 'correct' : 'wrong', message, subMessage });
     setTotalAnswered((n) => n + 1);
 
     if (correct) {
@@ -63,13 +63,23 @@ export function PracticeSession({
     } else {
       playChime('wrong', state.settings.soundEffects);
       if (!skipSrs) recordReview(current.word.id, 1);
-      // Re-queue wrong question once at the end (Duolingo pattern)
-      if (!retriedIds.has(current.id)) {
-        setRetriedIds((prev) => new Set(prev).add(current.id));
-        setQueue((prev) => [...prev, { ...current, id: `${current.id}-retry` }]);
+      // Re-queue wrong question AT MOST ONCE at the end (Duolingo pattern)
+      const baseId = current.id.replace(/-retry$/, '');
+      if (!retriedIds.has(baseId)) {
+        setRetriedIds((prev) => new Set(prev).add(baseId));
+        setQueue((prev) => [...prev, { ...current, id: `${baseId}-retry` }]);
       }
     }
     speakSpanish(current.word.exampleEs, { accent: state.settings.accent });
+  };
+
+  const handleSkipSpeak = () => {
+    if (!current || current.type !== 'speak' || feedback) return;
+    setFeedback({
+      status: 'skipped',
+      message: 'Konuşma sorusu geçildi',
+      subMessage: current.targetText,
+    });
   };
 
   const handleCheck = () => {
@@ -261,9 +271,7 @@ export function PracticeSession({
             locked={Boolean(feedback)}
             transcript={spokenTranscript}
             onTranscript={handleSpeakTranscript}
-            onSkip={() => {
-              finalizeAnswer(true, 'Konuşma sorusu geçildi', current.targetText, true);
-            }}
+            onSkip={handleSkipSpeak}
           />
         )}
       </div>
@@ -283,47 +291,66 @@ export function PracticeSession({
         </div>
       )}
 
-      {feedback && (
-        <div
-          className={`rounded-3xl p-4 border-2 space-y-3 animate-slide-up ${
-            feedback.correct
-              ? 'bg-[#58CC02]/15 border-[#58CC02]/50'
-              : 'bg-[#FF4B4B]/15 border-[#FF4B4B]/50'
-          }`}
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-start gap-2.5">
-              {feedback.correct ? (
-                <CheckCircle2 size={22} className="text-[#58CC02] shrink-0 mt-0.5" />
-              ) : (
-                <XCircle size={22} className="text-[#FF4B4B] shrink-0 mt-0.5" />
-              )}
-              <div>
-                <div
-                  className={`font-black text-base ${
-                    feedback.correct ? 'text-[#58CC02]' : 'text-[#FF4B4B]'
-                  }`}
-                >
-                  {feedback.message}
-                </div>
-                {feedback.subMessage && (
-                  <p className="text-xs font-bold text-[var(--text-secondary)] mt-0.5">
-                    {feedback.subMessage}
-                  </p>
-                )}
-              </div>
-            </div>
-            <AudioButtons text={current.word.exampleEs} size="sm" />
-          </div>
+      {/* Spacer when fixed feedback sheet is visible */}
+      {feedback && <div className="h-36" />}
 
-          <TactileButton
-            variant={feedback.correct ? 'green' : 'red'}
-            size="md"
-            fullWidth
-            onClick={handleNext}
+      {feedback && (
+        <div className="fixed bottom-[78px] inset-x-0 z-40 px-4">
+          <div
+            className={`max-w-lg mx-auto rounded-3xl p-4 border-2 space-y-3 shadow-2xl backdrop-blur-md animate-slide-up ${
+              feedback.status === 'correct'
+                ? 'bg-[var(--bg-card)]/95 border-[#58CC02]'
+                : feedback.status === 'skipped'
+                ? 'bg-[var(--bg-card)]/95 border-[#1CB0F6]'
+                : 'bg-[var(--bg-card)]/95 border-[#FF4B4B]'
+            }`}
           >
-            DEVAM ET
-          </TactileButton>
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5">
+                {feedback.status === 'correct' ? (
+                  <CheckCircle2 size={22} className="text-[#58CC02] shrink-0 mt-0.5" />
+                ) : feedback.status === 'wrong' ? (
+                  <XCircle size={22} className="text-[#FF4B4B] shrink-0 mt-0.5" />
+                ) : null}
+                <div>
+                  <div
+                    className={`font-black text-base ${
+                      feedback.status === 'correct'
+                        ? 'text-[#58CC02]'
+                        : feedback.status === 'skipped'
+                        ? 'text-[#1CB0F6]'
+                        : 'text-[#FF4B4B]'
+                    }`}
+                  >
+                    {feedback.message}
+                  </div>
+                  {feedback.subMessage && (
+                    <p className="text-xs font-bold text-[var(--text-secondary)] mt-0.5">
+                      {feedback.subMessage}
+                    </p>
+                  )}
+                </div>
+              </div>
+              {feedback.status !== 'skipped' && (
+                <AudioButtons text={current.word.exampleEs} size="sm" />
+              )}
+            </div>
+
+            <TactileButton
+              variant={
+                feedback.status === 'correct'
+                  ? 'green'
+                  : feedback.status === 'skipped'
+                  ? 'blue'
+                  : 'red'
+              }
+              size="md"
+              fullWidth
+              onClick={handleNext}
+            >
+              DEVAM ET
+            </TactileButton>
+          </div>
         </div>
       )}
     </div>

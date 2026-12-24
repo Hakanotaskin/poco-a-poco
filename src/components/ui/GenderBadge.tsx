@@ -3,6 +3,7 @@ import type { PartOfSpeech } from '../../types/vocab';
 interface GenderBadgeProps {
   gender?: 'm' | 'f';
   pos?: PartOfSpeech;
+  wordEs?: string;
 }
 
 const POS_LABELS: Record<PartOfSpeech, string> = {
@@ -13,7 +14,10 @@ const POS_LABELS: Record<PartOfSpeech, string> = {
   other: 'Kelime',
 };
 
-export function GenderBadge({ gender, pos }: GenderBadgeProps) {
+export function GenderBadge({ gender, pos, wordEs }: GenderBadgeProps) {
+  const feminineWithEl =
+    gender === 'f' && Boolean(wordEs?.trim().toLowerCase().startsWith('el '));
+
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
       {gender === 'm' && (
@@ -23,7 +27,7 @@ export function GenderBadge({ gender, pos }: GenderBadgeProps) {
       )}
       {gender === 'f' && (
         <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#FF6B8B]/15 text-[#FF6B8B] border border-[#FF6B8B]/30">
-          la · dişil
+          {feminineWithEl ? 'dişil (vurgulu a → el)' : 'la · dişil'}
         </span>
       )}
       {pos && (

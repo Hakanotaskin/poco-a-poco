@@ -16,7 +16,7 @@ export function ConjugationPeek({ conjugation }: ConjugationPeekProps) {
     { pronoun: 'yo', form: conjugation.yo },
     { pronoun: 'tú', form: conjugation.tu },
     { pronoun: 'él / ella', form: conjugation.el },
-  ];
+  ].filter((r) => !r.form.startsWith('—'));
 
   return (
     <div

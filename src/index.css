@@ -99,6 +99,16 @@ body {
   animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hide horizontal scrollbar on filter pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* iOS Safe Area helpers */
 .pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));

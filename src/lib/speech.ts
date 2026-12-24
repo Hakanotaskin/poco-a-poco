@@ -1,6 +1,8 @@
 type SpanishAccent = 'es-ES' | 'es-MX';
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
+// Keep active utterance referenced to avoid WebKit/iOS GC dropping onend
+let activeUtterance: SpeechSynthesisUtterance | null = null;
 
 function loadVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
@@ -58,16 +60,20 @@ export function speakSpanish(
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
+    activeUtterance = utterance;
     utterance.lang = accent;
     utterance.rate = rate;
     const voice = pickSpanishVoice(accent);
     if (voice) utterance.voice = voice;
-    if (onEnd) {
-      utterance.onend = () => onEnd();
-      utterance.onerror = () => onEnd();
-    }
+    const finish = () => {
+      if (activeUtterance === utterance) activeUtterance = null;
+      onEnd?.();
+    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
     window.speechSynthesis.speak(utterance);
   } catch {
+    activeUtterance = null;
     onEnd?.();
   }
 }

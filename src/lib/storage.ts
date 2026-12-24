@@ -37,8 +37,56 @@ export function createDefaultState(): AppState {
   };
 }
 
-function mergeWithDefaults(parsed: unknown): AppState | null {
-  if (!parsed || typeof parsed !== 'object') return null;
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return Boolean(v && typeof v === 'object' && !Array.isArray(v));
+}
+
+function sanitizeProgress(raw: unknown): AppState['progress'] {
+  if (!isPlainObject(raw)) return {};
+  const clean: AppState['progress'] = {};
+  for (const [key, val] of Object.entries(raw)) {
+    if (!isPlainObject(val)) continue;
+    if (typeof val.wordId !== 'string' || typeof val.dueDate !== 'string') continue;
+    clean[key] = {
+      wordId: val.wordId,
+      dueDate: val.dueDate,
+      easeFactor:
+        typeof val.easeFactor === 'number' && Number.isFinite(val.easeFactor)
+          ? Math.max(1.3, val.easeFactor)
+          : 2.5,
+      intervalDays:
+        typeof val.intervalDays === 'number' && Number.isFinite(val.intervalDays)
+          ? Math.max(0, val.intervalDays)
+          : 0,
+      repetitions:
+        typeof val.repetitions === 'number' && Number.isFinite(val.repetitions)
+          ? Math.max(0, val.repetitions)
+          : 0,
+      correctCount:
+        typeof val.correctCount === 'number' && Number.isFinite(val.correctCount)
+          ? Math.max(0, val.correctCount)
+          : 0,
+      wrongCount:
+        typeof val.wrongCount === 'number' && Number.isFinite(val.wrongCount)
+          ? Math.max(0, val.wrongCount)
+          : 0,
+      lastReviewedAt:
+        typeof val.lastReviewedAt === 'string' ? val.lastReviewedAt : undefined,
+    };
+  }
+  return clean;
+}
+
+function mergeWithDefaults(parsed: unknown, requireBackupShape = false): AppState | null {
+  if (!isPlainObject(parsed)) return null;
+
+  if (requireBackupShape) {
+    const hasBackupMarker =
+      typeof parsed.schemaVersion === 'number' ||
+      (Array.isArray(parsed.enabledUnits) && isPlainObject(parsed.settings));
+    if (!hasBackupMarker) return null;
+  }
+
   const obj = parsed as Partial<AppState>;
   const defaults = createDefaultState();
 
@@ -49,23 +97,73 @@ function mergeWithDefaults(parsed: unknown): AppState | null {
   const customWords = Array.isArray(obj.customWords)
     ? obj.customWords.filter(
         (w): w is Word =>
-          Boolean(w && typeof w === 'object' && typeof w.id === 'string' && typeof w.es === 'string')
+          isPlainObject(w) &&
+          typeof w.id === 'string' &&
+          w.id.length > 0 &&
+          typeof w.es === 'string' &&
+          w.es.length > 0 &&
+          typeof w.en === 'string' &&
+          w.en.length > 0 &&
+          typeof w.tr === 'string' &&
+          typeof w.exampleEs === 'string' &&
+          typeof w.exampleEn === 'string' &&
+          typeof w.exampleTr === 'string'
       )
     : defaults.customWords;
+
+  const rawStreak: Record<string, unknown> = isPlainObject(obj.streak) ? obj.streak : {};
+  const rawSettings: Record<string, unknown> = isPlainObject(obj.settings) ? obj.settings : {};
 
   return {
     schemaVersion: SCHEMA_VERSION,
     enabledUnits: enabledUnits.length > 0 ? enabledUnits : defaults.enabledUnits,
     customWords,
-    progress:
-      obj.progress && typeof obj.progress === 'object' ? obj.progress : defaults.progress,
+    progress: sanitizeProgress(obj.progress),
     streak: {
-      ...defaults.streak,
-      ...(obj.streak && typeof obj.streak === 'object' ? obj.streak : {}),
+      currentStreak:
+        typeof rawStreak.currentStreak === 'number' && Number.isFinite(rawStreak.currentStreak)
+          ? Math.max(0, rawStreak.currentStreak)
+          : defaults.streak.currentStreak,
+      bestStreak:
+        typeof rawStreak.bestStreak === 'number' && Number.isFinite(rawStreak.bestStreak)
+          ? Math.max(0, rawStreak.bestStreak)
+          : defaults.streak.bestStreak,
+      lastActiveDate:
+        typeof rawStreak.lastActiveDate === 'string' ? rawStreak.lastActiveDate : null,
+      todayReviewedCount:
+        typeof rawStreak.todayReviewedCount === 'number' &&
+        Number.isFinite(rawStreak.todayReviewedCount)
+          ? Math.max(0, rawStreak.todayReviewedCount)
+          : defaults.streak.todayReviewedCount,
+      todayDate:
+        typeof rawStreak.todayDate === 'string'
+          ? rawStreak.todayDate
+          : defaults.streak.todayDate,
+      weekHistory: Array.isArray(rawStreak.weekHistory)
+        ? rawStreak.weekHistory.filter((d): d is string => typeof d === 'string')
+        : defaults.streak.weekHistory,
     },
     settings: {
-      ...defaults.settings,
-      ...(obj.settings && typeof obj.settings === 'object' ? obj.settings : {}),
+      theme: rawSettings.theme === 'light' ? 'light' : 'dark',
+      accent: rawSettings.accent === 'es-MX' ? 'es-MX' : 'es-ES',
+      showTurkishHints:
+        typeof rawSettings.showTurkishHints === 'boolean'
+          ? rawSettings.showTurkishHints
+          : defaults.settings.showTurkishHints,
+      soundEffects:
+        typeof rawSettings.soundEffects === 'boolean'
+          ? rawSettings.soundEffects
+          : defaults.settings.soundEffects,
+      micEnabled:
+        typeof rawSettings.micEnabled === 'boolean'
+          ? rawSettings.micEnabled
+          : defaults.settings.micEnabled,
+      dailyGoal:
+        typeof rawSettings.dailyGoal === 'number' &&
+        Number.isFinite(rawSettings.dailyGoal) &&
+        rawSettings.dailyGoal >= 1
+          ? Math.round(rawSettings.dailyGoal)
+          : defaults.settings.dailyGoal,
     },
   };
 }
@@ -75,7 +173,7 @@ export function loadAppState(): AppState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
-    return mergeWithDefaults(parsed) ?? createDefaultState();
+    return mergeWithDefaults(parsed, false) ?? createDefaultState();
   } catch {
     return createDefaultState();
   }
@@ -96,7 +194,7 @@ export function exportAppStateJson(state: AppState): string {
 export function parseAppStateJson(raw: string): AppState | null {
   try {
     const parsed = JSON.parse(raw);
-    return mergeWithDefaults(parsed);
+    return mergeWithDefaults(parsed, true);
   } catch {
     return null;
   }

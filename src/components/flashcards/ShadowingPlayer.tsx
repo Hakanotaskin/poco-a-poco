@@ -33,24 +33,37 @@ export function ShadowingPlayer({ words, onClose }: ShadowingPlayerProps) {
     const runStep = () => {
       if (cancelled) return;
       if (phase === 'word') {
+        let advanced = false;
+        const advance = () => {
+          if (cancelled || advanced) return;
+          advanced = true;
+          if (timerRef.current) window.clearTimeout(timerRef.current);
+          setPhase('pause_word');
+        };
+        // Fallback timeout if iOS Safari drops speechSynthesis onend
+        timerRef.current = window.setTimeout(advance, 5500);
         speakSpanish(current.es, {
           rate: 0.9,
           accent: state.settings.accent,
-          onEnd: () => {
-            if (!cancelled) setPhase('pause_word');
-          },
+          onEnd: advance,
         });
       } else if (phase === 'pause_word') {
         timerRef.current = window.setTimeout(() => {
           if (!cancelled) setPhase('sentence');
         }, 2300);
       } else if (phase === 'sentence') {
+        let advanced = false;
+        const advance = () => {
+          if (cancelled || advanced) return;
+          advanced = true;
+          if (timerRef.current) window.clearTimeout(timerRef.current);
+          setPhase('pause_sentence');
+        };
+        timerRef.current = window.setTimeout(advance, 8500);
         speakSpanish(current.exampleEs, {
           rate: 0.85,
           accent: state.settings.accent,
-          onEnd: () => {
-            if (!cancelled) setPhase('pause_sentence');
-          },
+          onEnd: advance,
         });
       } else if (phase === 'pause_sentence') {
         timerRef.current = window.setTimeout(() => {

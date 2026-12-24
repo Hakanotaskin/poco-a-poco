@@ -106,4 +106,29 @@ describe('Storage layer & Duolingo word importer', () => {
     expect(jsonWords).toHaveLength(1);
     expect(jsonWords[0].es).toBe('aprender');
   });
+
+  it('rejects non-backup JSON shapes and sanitizes corrupt nested fields safely', () => {
+    // Uploading a JSON array or empty object as a backup must return null (not wipe data)
+    expect(parseAppStateJson('[]')).toBeNull();
+    expect(parseAppStateJson('{}')).toBeNull();
+    expect(parseAppStateJson('[{"es":"hola","en":"hello"}]')).toBeNull();
+
+    // Corrupt nested fields in localStorage must not crash or leave invalid types
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        enabledUnits: [1, 2],
+        customWords: [{ id: 'bad', es: 'hola' }], // missing en
+        progress: { w1: { wordId: 'w1', dueDate: 12345 }, badArr: null },
+        streak: { weekHistory: 'not-an-array', currentStreak: 'bad' },
+        settings: { dailyGoal: 0, theme: 'dark' },
+      })
+    );
+    const recovered = loadAppState();
+    expect(recovered.customWords).toEqual([]);
+    expect(recovered.progress).toEqual({});
+    expect(Array.isArray(recovered.streak.weekHistory)).toBe(true);
+    expect(recovered.settings.dailyGoal).toBe(15);
+  });
 });

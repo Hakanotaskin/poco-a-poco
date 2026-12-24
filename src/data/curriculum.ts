@@ -1869,7 +1869,7 @@ export const CURRICULUM_WORDS: Word[] = [
     tr: 'yağmur yağmak',
     pos: 'verb',
     phonetic: 'yo-VER',
-    conjugation: { yo: 'lluevo', tu: 'llueves', el: 'llueve' },
+    conjugation: { yo: '—', tu: '—', el: 'llueve' },
     exampleEs: 'Hoy llueve mucho en la ciudad.',
     exampleEn: 'Today it rains a lot in the city.',
     exampleTr: 'Bugün şehirde çok yağmur yağıyor.',

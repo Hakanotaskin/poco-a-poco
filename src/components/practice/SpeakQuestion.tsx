@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff } from 'lucide-react';
 import type { SpeakQuestionData } from '../../lib/questionGenerator';
 import { AudioButtons } from '../ui/AudioButtons';
@@ -25,6 +25,13 @@ export function SpeakQuestion({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const cancelRef = useRef<(() => void) | null>(null);
   const supported = isSpeechRecognitionSupported();
+
+  useEffect(() => {
+    return () => {
+      cancelRef.current?.();
+      cancelRef.current = null;
+    };
+  }, []);
 
   const toggleMic = () => {
     if (locked) return;

@@ -23,11 +23,13 @@ export function Flashcard3D({
 }: Flashcard3DProps) {
   const { state } = useApp();
   const startX = useRef<number | null>(null);
+  const justSwipedRef = useRef(false);
   const [dragX, setDragX] = useState(0);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!flipped) return;
     startX.current = e.clientX;
+    justSwipedRef.current = false;
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
@@ -41,16 +43,21 @@ export function Flashcard3D({
   const handlePointerEnd = () => {
     if (startX.current === null) return;
     if (dragX > 85) {
+      justSwipedRef.current = true;
       setDragX(0);
       startX.current = null;
       onSwipeRight();
       return;
     }
     if (dragX < -85) {
+      justSwipedRef.current = true;
       setDragX(0);
       startX.current = null;
       onSwipeLeft();
       return;
+    }
+    if (Math.abs(dragX) > 12) {
+      justSwipedRef.current = true;
     }
     setDragX(0);
     startX.current = null;
@@ -72,7 +79,7 @@ export function Flashcard3D({
 
   return (
     <div
-      className="perspective-1000 w-full select-none"
+      className="relative perspective-1000 w-full select-none touch-pan-y"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
@@ -82,17 +89,17 @@ export function Flashcard3D({
         transition: dragX === 0 ? 'transform 0.25s ease-out' : 'none',
       }}
     >
-      {/* Swipe indicator pills */}
+      {/* Absolute swipe indicator pills (no vertical layout jump) */}
       {flipped && dragX > 35 && (
-        <div className="mb-2 text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02] text-[#131F24] text-xs font-black">
+        <div className="pointer-events-none absolute -top-9 inset-x-0 z-10 text-center">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02] text-[#131F24] text-xs font-black shadow-md">
             BİLİYORUM →
           </span>
         </div>
       )}
       {flipped && dragX < -35 && (
-        <div className="mb-2 text-center">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#FF4B4B] text-white text-xs font-black">
+        <div className="pointer-events-none absolute -top-9 inset-x-0 z-10 text-center">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#FF4B4B] text-white text-xs font-black shadow-md">
             ← TEKRAR ET
           </span>
         </div>
@@ -100,6 +107,10 @@ export function Flashcard3D({
 
       <div
         onClick={() => {
+          if (justSwipedRef.current) {
+            justSwipedRef.current = false;
+            return;
+          }
           if (Math.abs(dragX) < 12) onFlip();
         }}
         className={`relative w-full min-h-[340px] preserve-3d transition-transform duration-500 cursor-pointer rounded-3xl ${
@@ -109,7 +120,7 @@ export function Flashcard3D({
         {/* FRONT FACE */}
         <div className="absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-card)] border-2 border-[var(--border-subtle)] border-b-[6px] p-6 flex flex-col items-center justify-between shadow-lg">
           <div className="w-full flex items-center justify-between">
-            <GenderBadge gender={word.gender} pos={word.pos} />
+            <GenderBadge gender={word.gender} pos={word.pos} wordEs={word.es} />
             <span className="text-xs font-extrabold text-[var(--text-secondary)]">
               {word.unit === 'custom' ? 'Özel' : `Unit ${word.unit}`}
             </span>

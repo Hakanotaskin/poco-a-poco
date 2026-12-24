@@ -136,12 +136,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const importCustomWords = useCallback((incoming: Word[]): number => {
-    if (incoming.length === 0) return 0;
-    let addedCount = 0;
-    setState((prev) => {
+  const importCustomWords = useCallback(
+    (incoming: Word[]): number => {
+      if (incoming.length === 0) return 0;
       const existingKeys = new Set(
-        [...CURRICULUM_WORDS, ...prev.customWords].map((w) => w.es.trim().toLowerCase())
+        [...CURRICULUM_WORDS, ...state.customWords].map((w) => w.es.trim().toLowerCase())
       );
       const uniqueNew = incoming.filter((w) => {
         const key = w.es.trim().toLowerCase();
@@ -149,15 +148,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         existingKeys.add(key);
         return true;
       });
-      addedCount = uniqueNew.length;
-      if (uniqueNew.length === 0) return prev;
-      return {
+      if (uniqueNew.length === 0) return 0;
+      setState((prev) => ({
         ...prev,
         customWords: [...uniqueNew, ...prev.customWords],
-      };
-    });
-    return addedCount;
-  }, []);
+      }));
+      return uniqueNew.length;
+    },
+    [state.customWords]
+  );
 
   const deleteCustomWord = useCallback((id: string) => {
     setState((prev) => ({

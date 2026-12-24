@@ -39,6 +39,11 @@ describe('Spanish answer & speech evaluator', () => {
 
     const wrong = evaluateSpokenAnswer('buenos dias', 'Yo hablo español.');
     expect(wrong.correct).toBe(false);
+
+    // Article-stripped spoken answers should be accepted (e.g. saying "café" for "el café")
+    const noArticle = evaluateSpokenAnswer('café', 'el café');
+    expect(noArticle.correct).toBe(true);
+    expect(noArticle.similarity).toBeGreaterThanOrEqual(0.8);
   });
 });
 
